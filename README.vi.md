@@ -15,6 +15,19 @@ Với ảnh thử 13.043.180 byte và iPhone chạy iOS 26, lượt nhanh nhất
 3. Client đọc thumbnail EXIF, tạo ảnh xem trước JPEG 2000 và gửi `/Ask`. Người nhận có thể từ chối.
 4. Sau HTTP 200, client truyền JPEG gốc qua `/Upload` bằng cpio và dvzip ở chế độ lưu nguyên dữ liệu. Tốc độ cuối cùng chỉ được ghi sau phản hồi HTTP 200 của lượt tải lên.
 
+## Bản Sony kế thừa gì từ Nikon ZR?
+
+Dự án dùng lại và điều chỉnh [mã giao thức](research/zr-airdrop-src/ad_proto.c) và phần chuyển OWL sang Linux từ [zr-airdrop cho Nikon ZR của kaconAh](https://github.com/kaconAh/zr-airdrop). Cả hai tìm dịch vụ qua mDNS, trao đổi dữ liệu dạng binary plist và gửi JPEG đã đóng gói bằng cpio và dvzip sau khi người nhận đồng ý.
+
+| | Nikon ZR | Sony ZV-E10 |
+| --- | --- | --- |
+| Nền tảng | Linux ARM 64-bit, C2.00 | Cortex-A5 ARM 32-bit, Linux 3.0.27, 2.02 |
+| Wi-Fi | BCM43455, brcmfmac | BCM4339A0, bcmdhd, bản vá riêng nạp vào RAM |
+| TLS | OpenSSL | BearSSL |
+| Thử nghiệm đã ghi nhận | JPEG sang MacBook trên bản pt181 của tác giả | JPEG sang iPhone chạy iOS 26 |
+
+Hai thử nghiệm khác điều kiện nên chưa thể so sánh tốc độ hai máy. Bản Sony có phần khởi tạo radio, điều tiết nhịp phát, xử lý gói mất, hiển thị tên người nhận và tạo ảnh xem trước JPEG 2000 từ thumbnail EXIF riêng.
+
 ## Chọn đúng người nhận
 
 Một mã gồm 12 ký tự hiện trong mDNS có thể thuộc về iPhone, Mac hoặc máy tính chạy phần mềm tương thích. Mã này có thể đổi giữa các phiên. Client mới hiển thị tên và bốn chữ số hex cuối của địa chỉ để phân biệt các tên trùng. Tên và hậu tố không xác thực danh tính.
@@ -62,6 +75,8 @@ Phần Wi-Fi cần bản gốc `bcm4339.bin` do bạn tự cung cấp và bộ c
 - Các chương trình ARM là ELF tĩnh musl, soft-float, đã strip và dưới 1 MiB mỗi tệp. Plugin dùng bản firmware Wi-Fi trong lúc khởi tạo radio. Không ghi đè firmware hệ thống hoặc thư viện khởi động. Không build thư viện preload bằng Zig.
 
 ## Ghi công
+
+[Mã zr-airdrop gốc](https://github.com/kaconAh/zr-airdrop/blob/main/NOTICE.md) theo GPL-2.0-or-later. Bản OWL dựa trên [jedbillyb/owl](https://github.com/jedbillyb/owl/tree/b18e466e7d15af818e93e4e0de8cb92f9264293d) có các thông báo riêng, gồm [giấy phép ISC của libsodium](research/zr-airdrop-src/owl/libsodium-ISC.txt) cho SipHash.
 
 Dự án dùng [OWL](https://github.com/seemoo-lab/owl), tham khảo [Nexmon](https://github.com/seemoo-lab/nexmon) và cách đo của NekoDrop. Giữ nguyên thông báo tác quyền và [GPLv3](LICENSE) của mã nguồn gốc. TJpgDec của ChaN được lấy từ [LVGL](https://github.com/lvgl/lvgl/tree/7f07a129e8d77f4984fff8e623fd5be18ff42e74/src/libs/tjpgd). BearSSL và OpenJPEG dùng giấy phép riêng trong các gói nguồn tương ứng.
 

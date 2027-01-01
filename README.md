@@ -23,6 +23,19 @@ All four completed runs used the same 13,043,180-byte JPEG. Timing ends when the
 
 See the [benchmark methodology](BENCHMARK.md) and [radio analysis](RADIO.md) for details in Vietnamese.
 
+## What came from Nikon ZR AirDrop?
+
+This port builds on [kaconAh’s zr-airdrop for the Nikon ZR](https://github.com/kaconAh/zr-airdrop). We adapted its [protocol helpers](research/zr-airdrop-src/ad_proto.c) for mDNS discovery, binary property lists, cpio and dvzip, and its Linux port of [OWL](https://github.com/seemoo-lab/owl). Both projects send a JPEG directly from a camera using the same discovery, consent and upload sequence.
+
+| | Nikon ZR reference | Sony ZV-E10 port |
+| --- | --- | --- |
+| Camera platform | AArch64 Linux, C2.00 | ARMv7 Cortex-A5, Linux 3.0.27, 2.02 |
+| Wi-Fi | BCM43455, brcmfmac | BCM4339A0, bcmdhd, Sony-specific RAM patch |
+| TLS | OpenSSL | BearSSL |
+| Documented hardware transfer | JPEG to a MacBook in upstream build pt181 | JPEG to an iPhone running iOS 26 |
+
+These are separate hardware tests. Neither project measured both cameras under the same conditions. Sony-specific work includes radio initialization, transmit pacing and recovery, receiver labels and the EXIF-to-JPEG 2000 preview path.
+
 ## Choosing the right receiver
 
 A 12-character mDNS service ID can belong to an iPhone, a Mac or a Windows computer running compatible software. It can also change between sessions. The scanner now waits for a name or model from `/Discover` and adds the last four hexadecimal digits of the IPv6 address to help distinguish similar names.
@@ -82,6 +95,8 @@ The three Linux executables are stripped, statically linked ARM soft-float musl 
 - This project does not ship Sony firmware, driver binaries, personal photos, camera logs or a ready-to-install bundle.
 
 ## Credits and license
+
+The original [zr-airdrop code](https://github.com/kaconAh/zr-airdrop/blob/main/NOTICE.md) is GPL-2.0-or-later. Its OWL port derives from [jedbillyb/owl](https://github.com/jedbillyb/owl/tree/b18e466e7d15af818e93e4e0de8cb92f9264293d) and carries separate notices, including the [libsodium ISC license](research/zr-airdrop-src/owl/libsodium-ISC.txt) for SipHash.
 
 Based on [ZVE10-Plugin](https://github.com/williamcachamwri/ZVE10-Plugin) and [OWL](https://github.com/seemoo-lab/owl), with technical references from [Nexmon](https://github.com/seemoo-lab/nexmon) and NekoDrop. See [GPLv3](LICENSE) and the copyright notices in individual files. TJpgDec by ChaN comes from [LVGL](https://github.com/lvgl/lvgl/tree/7f07a129e8d77f4984fff8e623fd5be18ff42e74/src/libs/tjpgd). BearSSL and OpenJPEG retain their respective licenses.
 
