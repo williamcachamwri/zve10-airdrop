@@ -143,7 +143,8 @@ def main():
 
         with ThreadPoolExecutor(max_workers=8) as ex:
             list(ex.map(_cc_br, zip(br_srcs, objs)))
-        subprocess.check_call([*zig_ar, "rcs", br_lib, *objs])
+        # Avoid the Windows command-line limit in deeply nested clones.
+        subprocess.check_call([*zig_ar, "rcs", br_lib, *map(os.path.basename, objs)], cwd=br_obj_dir)
         print("Built", br_lib, os.path.getsize(br_lib), "bytes")
 
     # 5. Build static libopenjp2_o2.a
@@ -177,7 +178,7 @@ def main():
 
         with ThreadPoolExecutor(max_workers=8) as ex:
             list(ex.map(_cc_opj, zip(opj_srcs, opj_objs)))
-        subprocess.check_call([*zig_ar, "rcs", opj_lib, *opj_objs])
+        subprocess.check_call([*zig_ar, "rcs", opj_lib, *map(os.path.basename, opj_objs)], cwd=opj_obj_dir)
         print("Built", opj_lib, os.path.getsize(opj_lib), "bytes")
 
     cmd = [
