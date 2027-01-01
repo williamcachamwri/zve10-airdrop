@@ -2,7 +2,7 @@
 
 Gửi ảnh JPEG từ **Sony ZV-E10 đời đầu** sang iPhone qua AirDrop. Máy ảnh đọc ảnh từ thẻ SD và truyền trực tiếp qua Wi-Fi ngang hàng. Máy tính được dùng để phát triển và đo thử.
 
-Ảnh thử 13.043.180 byte đã đến iPhone chạy iOS 26 trong **11,088 giây** ở lượt nhanh nhất. Tốc độ trung bình của lượt đó là **1,18 MB/s**. Hai lượt trước mất 16,605 và 18,604 giây. [Xem số đo và cách tính](BENCHMARK.md).
+Với ảnh thử 13.043.180 byte và iPhone chạy iOS 26, lượt nhanh nhất mất **11,088 giây cho phần upload**, khoảng 14 giây nếu tính từ lúc bắt đầu gửi. Tốc độ trung bình của lượt đó là **1,18 MB/s**. Hai lượt trước mất 16,605 và 18,604 giây. [Xem số đo và cách tính](BENCHMARK.md).
 
 > Đây là mã nguồn thử nghiệm cho người phát triển. Chỉ thử trên ZV-E10 Gen 1, firmware máy ảnh 2.02, BCM4339A0 6.37.39.113. Không có bản cài đặt sẵn. Không dùng cho ZV-E10 II.
 
